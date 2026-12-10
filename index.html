@@ -507,6 +507,30 @@
   .xmas p{color:rgba(255,255,255,.88);max-width:540px;}
   @media (prefers-reduced-motion: reduce){.xmas-snow{display:none;}}
 </style>
+  <style>
+  /* CHRISTMAS: twinkling, bobbing lights */
+  .xmas-lights{background:none;animation:xmas-bob 3s ease-in-out infinite;}
+  .xmas-lights::before,.xmas-lights::after{
+    content:"";position:absolute;inset:0;
+    animation:xmas-twinkle 1.4s ease-in-out infinite alternate;
+  }
+  .xmas-lights::before{
+    background:
+      radial-gradient(circle at 12px 7px,#D9363E 4px,transparent 5px) 0 0/96px 12px,
+      radial-gradient(circle at 60px 7px,#7ED957 4px,transparent 5px) 0 0/96px 12px;
+  }
+  .xmas-lights::after{
+    background:
+      radial-gradient(circle at 36px 5px,#F2A93B 4px,transparent 5px) 0 0/96px 12px,
+      radial-gradient(circle at 84px 5px,#FFF3D6 4px,transparent 5px) 0 0/96px 12px;
+    animation-delay:-1.4s;
+  }
+  @keyframes xmas-twinkle{from{opacity:1;}to{opacity:.25;}}
+  @keyframes xmas-bob{50%{transform:translateY(2px);}}
+  @media (prefers-reduced-motion: reduce){
+    .xmas-lights,.xmas-lights::before,.xmas-lights::after{animation:none!important;}
+  }
+</style>
 </head>
 <body>
 
@@ -541,6 +565,7 @@
     <button class="menu-btn" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
     <div class="navlinks" id="navlinks">
       <a href="index.html" style="color:#7ED957;">Home</a>
+      <a href="christmas-offers.html">Christmas Offers</a>
       <a href="index.html#about">About Us</a>
       <a href="products.html">Our Products</a>
       <a href="partner.html">Partner With Us</a>
